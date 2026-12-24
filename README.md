@@ -233,4 +233,4 @@ Private, auditable AI agents for finance and deal teams, by [Srinal Earakula](ht
 **Infra**
 
 - [box-sizer](https://github.com/itsearakula/box-sizer) (this repo): Estimates how many finance users one DGX Spark, Mac Studio or rented GPU can serve, and the cost per seat.
-- [teams-deal-agent-starter](https://github.com/itsearakula/teams-deal-agent-starter): Starter kit for a Microsoft Teams deal agent on open models, with progress updates and approval cards (in progress).
+- [teams-deal-agent-starter](https://github.com/itsearakula/teams-deal-agent-starter): Starter kit for a Microsoft Teams deal agent on open models, with progress updates and approval cards.
