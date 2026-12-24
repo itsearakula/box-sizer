@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "box-sizer"
+version = "0.1.0"
+description = "How many finance users can one DGX Spark, Mac Studio, Strix Halo box or rented GPU serve? Sourced sizing and cost-per-seat calculator."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Srinal Earakula" }]
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+box-sizer = "box_sizer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/itsearakula/box-sizer"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+box_sizer = ["data/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

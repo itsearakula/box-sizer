@@ -1,0 +1,73 @@
+# Measured throughput points. chip + model class -> measurements.
+# decode_curve: per-request decode tok/s at a given concurrency (short prompts).
+# prefill_tps: prompt-processing tok/s. ttft_s: measured time to first token.
+benchmarks:
+  - chip: gb10
+    model: qwen-35b-a3b
+    decode_curve:
+      - {concurrency: 1, tok_s: 76.4, status: sourced, source: "pi3g vLLM v0.29.0, Qwen3.6-35B-A3B-NVFP4, 1024 in / 512 out", url: "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/", date: "2026-11"}
+      - {concurrency: 16, tok_s: 22.8, status: sourced, source: "pi3g, same run", url: "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/", date: "2026-11"}
+      - {concurrency: 32, tok_s: 15.0, status: sourced, source: "pi3g, same run", url: "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/", date: "2026-11"}
+    prefill_tps: {value: 5389, status: derived, source: "pi3g TTFT 0.19 s at 1024 input tokens, concurrency 1", url: "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/", date: "2026-11", formula: "1024 / 0.19"}
+    heavy_concurrency_range: {value: [3, 6], status: estimate, source: "track3 section 2.1 reconciliation", url: "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/", date: "2026-12"}
+
+  - chip: gb10
+    model: qwen-27b-dense
+    decode_curve:
+      - {concurrency: 32, tok_s: 5.75, status: derived, source: "track3 section 2.1: Qwen3.8-27B-NVFP4 5.5-6.0 tok/s at 32 concurrent", url: "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/", date: "2026-11", formula: "midpoint of 5.5 and 6.0"}
+
+  - chip: gb10
+    model: gpt-oss-120b
+    decode_curve:
+      - {concurrency: 16, tok_s: 5.1, status: sourced, source: "track3 section 2.2: 120B MoE 5.1 tok/s at c=16", url: "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/", date: "2026-11"}
+
+  - chip: strix-halo
+    model: qwen-35b-a3b
+    decode_curve:
+      - {concurrency: 1, tok_s: 78, status: sourced, source: "Tinker AI: Qwen-class 30-35B MoE single stream", url: "https://tinker-ai.com/guides/amd-strix-halo-128gb-unified-memory-local-llm/", date: "2026-12"}
+    prefill_tps: {value: 642, status: sourced, source: "Tinker AI: prefill 642-886 tok/s; conservative low end used", url: "https://tinker-ai.com/guides/amd-strix-halo-128gb-unified-memory-local-llm/", date: "2026-12"}
+
+  - chip: strix-halo
+    model: gpt-oss-120b
+    decode_curve:
+      - {concurrency: 1, tok_s: 53, status: sourced, source: "Strix Halo wiki (no URL in research file)", url: null, date: "2026-12"}
+
+  - chip: m5-ultra
+    model: qwen-35b-a3b
+    decode_curve:
+      - {concurrency: 1, tok_s: 162, status: sourced, source: "Bohemian Silicon: Qwen3.5-35B-A3B single stream", url: "https://bohemiansilicon.com/blog/mac-studio-m5-ultra-local-llm-benchmark/", date: "2026-12"}
+
+  - chip: m5-ultra
+    model: gpt-oss-120b
+    decode_curve:
+      - {concurrency: 1, tok_s: 120, status: sourced, source: "Bohemian Silicon", url: "https://bohemiansilicon.com/blog/mac-studio-m5-ultra-local-llm-benchmark/", date: "2026-12"}
+
+  - chip: rtx-pro-6000
+    model: qwen-35b-a3b
+    decode_curve:
+      - {concurrency: 32, tok_s: 101.3, status: derived, source: "Spheron: 3,243 tok/s total at 32 short requests", url: "https://www.spheron.network/tools/llm-benchmarks/gpus/rtx-pro-6000/", date: "2026-12", formula: "3243 / 32"}
+    long_context_concurrency:
+      - {context_tokens: 32000, no_queue: 4, with_queue: 8, status: sourced, source: LocalMaxxing, url: "https://www.localmaxxing.com/en/inference-benchmarks/cmvq99uqd0x59ng010krl0m2r", date: "2026-12"}
+      - {context_tokens: 64000, no_queue: 4, status: sourced, source: LocalMaxxing, url: "https://www.localmaxxing.com/en/inference-benchmarks/cmvq99uqd0x59ng010krl0m2r", date: "2026-12"}
+
+  - chip: h100
+    model: qwen-35b-a3b
+    decode_curve:
+      - {concurrency: 32, tok_s: 170, status: sourced, source: "track3 section 2.2: SGLang FP8, 5,433 total tok/s at c=32 (H100 SXM)", url: "https://www.spheron.network/tools/llm-benchmarks/models/qwen3-6-35b-a3b/", date: "2026-12"}
+
+  - chip: h200
+    model: qwen-35b-a3b
+    decode_curve:
+      - {concurrency: 32, tok_s: 153, status: sourced, source: "track3 section 2.2: SGLang BF16, 4,911 total tok/s at c=32, per GPU", url: "https://www.spheron.network/tools/llm-benchmarks/models/qwen3-6-35b-a3b/", date: "2026-12"}
+    per_gpu: true
+
+  - chip: gb300
+    model: qwen-35b-a3b
+    decode_curve:
+      - {concurrency: 32, tok_s: 145.5, status: sourced, source: "pi3g DGX Station GB300, 4,021 total tok/s at c=32", url: "https://pi3g.com/dgx-station-gb300-benchmarking-15-small-and-mid-size-models-up-to-256-concurrent-requests/", date: "2026-12"}
+      - {concurrency: 128, tok_s: 61.2, status: derived, source: "pi3g: 7,828 peak tok/s at c=128", url: "https://pi3g.com/dgx-station-gb300-benchmarking-15-small-and-mid-size-models-up-to-256-concurrent-requests/", date: "2026-12", formula: "7828 / 128"}
+
+  - chip: l40s
+    model: qwen-35b-a3b
+    decode_curve:
+      - {concurrency: 32, tok_s: 49, status: sourced, source: "track3 section 2.2: RTX 6000 Ada proxy for 48 GB Ada/Ampere class, ~49 tok/s/req at c=32", url: "https://www.spheron.network/tools/llm-benchmarks/models/qwen3-6-35b-a3b/", date: "2026-12", proxy: true}

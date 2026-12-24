@@ -1,0 +1,226 @@
+# box-sizer data: hardware, models, workloads, cloud comparisons and sizing constants.
+# Every number is wrapped as {value, status, source, date, ...}.
+#   status: sourced   - taken from the linked source, as recorded in the research file
+#           derived   - arithmetic on sourced values; see formula
+#           estimate  - assumption or model output, not measured; see formula or note
+# source: short label of the source as cited in the research file
+# url:    source URL, or null when the research file names the source but gives no URL
+# date:   date stated by the research file, or "2026-12" (month only) when none is stated
+# Research file: track3b-hardware-pricing.md (25 Dec 2026), plus track3-tech-econ-demo.md section 2.
+
+meta:
+  research_compiled: "2026-12-25"
+  fx_inr_per_usd: {value: 88, status: estimate, source: track3b section 1.1, url: null, date: "2026-12-25", note: "Not re-verified; track3 used 85."}
+
+hardware:
+  - id: dgx-spark
+    name: NVIDIA DGX Spark (GB10)
+    kind: owned
+    units: 1
+    memory_gb: {value: 128, status: sourced, source: GPUwerk, url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    bandwidth_gbs: {value: 273, status: sourced, source: GPUwerk, url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    power_w: {value: 240, status: sourced, source: GPUwerk (supply rating), url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    price_inr: {value: 775000, status: sourced, source: ITNET (ex-GST), url: "https://itnetinfo.com/dgx-spark", date: "2026-12"}
+    price_usd: {value: 8807, status: derived, source: price_inr / fx, url: "https://itnetinfo.com/dgx-spark", date: "2026-12", formula: "775000 / 88"}
+    price_usd_listed: {value: 6950, status: sourced, source: track3 section 2.2 table, url: null, date: "2026-12"}
+    chip: gb10
+
+  - id: hp-zgx-nano
+    name: HP ZGX Nano G1n (GB10)
+    kind: owned
+    units: 1
+    memory_gb: {value: 128, status: sourced, source: GPUwerk (same GB10 as Spark), url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    bandwidth_gbs: {value: 273, status: sourced, source: GPUwerk (same GB10 as Spark), url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    power_w: {value: 240, status: estimate, source: track3b (240W class), url: null, date: "2026-12"}
+    price_inr: {value: 720000, status: sourced, source: ITNET, url: "https://itnetinfo.com/ai-workstations", date: "2026-12"}
+    price_usd: {value: 8182, status: derived, source: price_inr / fx, url: "https://itnetinfo.com/ai-workstations", date: "2026-12", formula: "720000 / 88"}
+    chip: gb10
+
+  - id: dell-pro-max-gb10
+    name: Dell Pro Max with GB10
+    kind: owned
+    units: 1
+    memory_gb: {value: 128, status: sourced, source: GPUwerk (same GB10 as Spark), url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    bandwidth_gbs: {value: 273, status: sourced, source: GPUwerk (same GB10 as Spark), url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    power_w: {value: 240, status: estimate, source: track3b (240W class), url: null, date: "2026-12"}
+    price_inr: null
+    price_usd: null
+    price_note: "Price on request in India (ITNET, https://itnetinfo.com/dell-pro-max-gb10). Sizing works; cost is not computed."
+    chip: gb10
+
+  - id: asus-gx10
+    name: ASUS Ascent GX10 (GB10)
+    kind: owned
+    units: 1
+    memory_gb: {value: 128, status: sourced, source: GPUwerk (same GB10 as Spark), url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    bandwidth_gbs: {value: 273, status: sourced, source: GPUwerk (same GB10 as Spark), url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    power_w: {value: 180, status: sourced, source: Gizmochina (max draw), url: "https://www.gizmochina.com/2025/11/30/asus-ascent-gx10-ai-desktop-supercomputer-india/", date: "2025-11-30"}
+    price_inr: {value: 450000, status: sourced, source: Gizmochina (MRP at India launch; current price not re-checked), url: "https://www.gizmochina.com/2025/11/30/asus-ascent-gx10-ai-desktop-supercomputer-india/", date: "2025-12"}
+    price_usd: {value: 5114, status: derived, source: price_inr / fx, url: "https://www.gizmochina.com/2025/11/30/asus-ascent-gx10-ai-desktop-supercomputer-india/", date: "2025-12", formula: "450000 / 88"}
+    chip: gb10
+
+  - id: lenovo-pgx
+    name: Lenovo ThinkStation PGX (GB10, 1TB)
+    kind: owned
+    units: 1
+    memory_gb: {value: 128, status: sourced, source: GPUwerk (same GB10 as Spark), url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    bandwidth_gbs: {value: 273, status: sourced, source: GPUwerk (same GB10 as Spark), url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    power_w: {value: 240, status: estimate, source: track3b (240W class), url: null, date: "2026-12"}
+    price_inr: {value: 790999, status: sourced, source: PCKumar, url: "https://pckumar.in/datacenters/product/lenovo-thinkstation-pgx_1tb/", date: "2026-12"}
+    price_usd: {value: 8989, status: derived, source: price_inr / fx, url: "https://pckumar.in/datacenters/product/lenovo-thinkstation-pgx_1tb/", date: "2026-12", formula: "790999 / 88"}
+    chip: gb10
+
+  - id: gmktec-strix-halo
+    name: GMKtec EVO-X2 128GB (Ryzen AI Max+ 395)
+    kind: owned
+    units: 1
+    memory_gb: {value: 128, status: sourced, source: Tinker AI, url: "https://tinker-ai.com/guides/amd-strix-halo-128gb-unified-memory-local-llm/", date: "2026-12"}
+    bandwidth_gbs: {value: 256, status: sourced, source: Tinker AI (approx.), url: "https://tinker-ai.com/guides/amd-strix-halo-128gb-unified-memory-local-llm/", date: "2026-12"}
+    power_w: {value: 140, status: estimate, source: track3b, url: null, date: "2026-12"}
+    price_inr: {value: 511000, status: derived, source: "syga.in listing 602826 incl. GST; ex-GST figure from track3b", url: null, date: "2026-12", formula: "track3b: approx 5.11L ex-GST"}
+    price_inr_incl_gst: {value: 602826, status: sourced, source: "syga.in product listing (no URL in research file)", url: null, date: "2026-12"}
+    price_usd: {value: 5807, status: derived, source: price_inr / fx, url: null, date: "2026-12", formula: "511000 / 88"}
+    chip: strix-halo
+
+  - id: framework-desktop
+    name: Framework Desktop 128GB (Ryzen AI Max+ 395)
+    kind: owned
+    units: 1
+    memory_gb: {value: 128, status: sourced, source: Tinker AI (same Strix Halo class), url: "https://tinker-ai.com/guides/amd-strix-halo-128gb-unified-memory-local-llm/", date: "2026-12"}
+    bandwidth_gbs: {value: 256, status: sourced, source: Tinker AI (same Strix Halo class), url: "https://tinker-ai.com/guides/amd-strix-halo-128gb-unified-memory-local-llm/", date: "2026-12"}
+    power_w: {value: 140, status: estimate, source: track3b, url: null, date: "2026-12"}
+    price_usd: {value: 3449, status: sourced, source: Silicon Index (US list), url: "https://thesiliconindex.com/products/framework-desktop-395-128gb/", date: "2026-12-24"}
+    price_inr_low: {value: 319000, status: estimate, source: track3b landed cost, 0% BCD, url: "https://thesiliconindex.com/products/framework-desktop-395-128gb/", date: "2026-12", formula: "3449 x 88 x 1.05 freight; IGST excluded"}
+    price_inr: {value: 389000, status: estimate, source: track3b landed cost, 20% BCD + SWS (conservative), url: "https://thesiliconindex.com/products/framework-desktop-395-128gb/", date: "2026-12", formula: "landed with 20% BCD + 10% SWS + 5% freight; IGST excluded"}
+    chip: strix-halo
+
+  - id: ryzen-ai-max-pro-495
+    name: Ryzen AI Max+ PRO 495 192GB mini-PC (from Beelink)
+    kind: owned
+    units: 1
+    memory_gb: {value: 192, status: sourced, source: track3b, url: "https://minipc.sh/processors/amd-ryzen-ai-max-plus-pro-495", date: "2026-12"}
+    usable_memory_gb: {value: 144, status: sourced, source: aipc.deals (usable for models), url: "https://aipc.deals/ryzen-ai-max-pcs", date: "2026-12"}
+    bandwidth_gbs: {value: 273, status: estimate, source: track3b, url: null, date: "2026-12"}
+    power_w: {value: 300, status: sourced, source: Gizmochina (adapter), url: "https://gizmochina.com/2026/12/24/chuwi-starts-global-sales-of-the-unibox-series-with-a-192gb-local-ai-mini-pc/", date: "2026-12-24"}
+    price_usd: {value: 4599, status: sourced, source: minipc.sh (Beelink, from), url: "https://minipc.sh/processors/amd-ryzen-ai-max-plus-pro-495", date: "2026-12"}
+    price_inr_low: {value: 425000, status: estimate, source: track3b landed, url: null, date: "2026-12"}
+    price_inr: {value: 680000, status: estimate, source: track3b landed (upper end of range), url: null, date: "2026-12"}
+    chip: strix-halo
+    note: "Throughput proxied from Strix Halo 128GB measurements, scaled by bandwidth."
+
+  - id: mac-studio-m5-ultra
+    name: Apple Mac Studio M5 Ultra (512GB config)
+    kind: owned
+    units: 1
+    memory_gb: {value: 512, status: sourced, source: Times of India (up to 512GB), url: "https://timesofindia.indiatimes.com/technology/tech-news/apple-upgrades-mac-studio-with-m5-ultra-up-to-512gb-memory/articleshow/133512308.cms", date: "2026-12"}
+    bandwidth_gbs: {value: 1200, status: sourced, source: Times of India, url: "https://timesofindia.indiatimes.com/technology/tech-news/apple-upgrades-mac-studio-with-m5-ultra-up-to-512gb-memory/articleshow/133512308.cms", date: "2026-12"}
+    power_w: {value: 375, status: estimate, source: track3b range 270-480W, url: null, date: "2026-12", formula: "midpoint of 270 and 480"}
+    price_inr: {value: 1500000, status: estimate, source: track3b (512GB India price not found), url: "https://www.avinashtech.com/mac-studio-m5-ultra-price-india/", date: "2026-12"}
+    price_inr_base_96gb: {value: 629900, status: sourced, source: Avinashtech (from, 96GB), url: "https://www.avinashtech.com/mac-studio-m5-ultra-price-india/", date: "2026-12"}
+    price_usd: {value: 17045, status: derived, source: price_inr / fx, url: null, date: "2026-12", formula: "1500000 / 88"}
+    chip: m5-ultra
+    note: "macOS serving (MLX) is weaker for many concurrent users (track3b)."
+
+  - id: tt-quietbox-2
+    name: Tenstorrent TT-QuietBox 2
+    kind: owned
+    units: 1
+    memory_gb: {value: 128, status: sourced, source: Tokenstead, url: "https://tokenstead.ai/hardware/53", date: "2026-12"}
+    bandwidth_gbs: {value: 1024, status: sourced, source: Tokenstead, url: "https://tokenstead.ai/hardware/53", date: "2026-12"}
+    power_w: {value: 600, status: sourced, source: track3b, url: "https://tenstorrent.com/hardware/tt-quietbox", date: "2026-12"}
+    price_usd: {value: 9999, status: sourced, source: Tenstorrent (MSRP), url: "https://tenstorrent.com/hardware/tt-quietbox", date: "2026-12"}
+    price_inr_low: {value: 920000, status: estimate, source: track3b landed, url: null, date: "2026-12"}
+    price_inr: {value: 1130000, status: estimate, source: track3b landed (upper end), url: null, date: "2026-12"}
+    chip: blackhole
+    note: "No published throughput benchmark in the research; all speed figures are bandwidth-scaled estimates."
+
+  - id: rtx-pro-6000-ws
+    name: RTX PRO 6000 Blackwell workstation (96GB)
+    kind: owned
+    units: 1
+    memory_gb: {value: 96, status: sourced, source: track3b, url: "https://www.localmaxxing.com/en/inference-benchmarks/cmvq99uqd0x59ng010krl0m2r", date: "2026-12"}
+    bandwidth_gbs: {value: 1792, status: sourced, source: track3b, url: "https://gpuprix.com/india/gpus/rtx-pro-6000-blackwell", date: "2026-12"}
+    power_w: {value: 1000, status: estimate, source: track3b (system; GPU alone 600W sourced), url: null, date: "2026-12"}
+    price_inr_card: {value: 2799499, status: sourced, source: GPUPricex (card only), url: "https://gpuprix.com/india/gpus/rtx-pro-6000-blackwell", date: "2026-12"}
+    price_inr: {value: 3250000, status: estimate, source: track3b (card + chassis approx 4.5L), url: "https://gpuprix.com/india/gpus/rtx-pro-6000-blackwell", date: "2026-12", formula: "2799499 + ~450000"}
+    price_usd: {value: 36932, status: derived, source: price_inr / fx, url: null, date: "2026-12", formula: "3250000 / 88"}
+    chip: rtx-pro-6000
+
+  - id: l40s-server
+    name: 1x L40S rack server (48GB)
+    kind: owned
+    units: 1
+    memory_gb: {value: 48, status: sourced, source: track3b, url: "https://freakyjolly.com/l40s-price/", date: "2026-12"}
+    bandwidth_gbs: {value: 864, status: sourced, source: track3b, url: "https://freakyjolly.com/l40s-price/", date: "2026-12"}
+    power_w: {value: 900, status: estimate, source: track3b (server; GPU 350W), url: null, date: "2026-12"}
+    price_inr: {value: 1320000, status: estimate, source: track3b landed server, url: "https://freakyjolly.com/l40s-price/", date: "2026-12"}
+    price_usd: {value: 15000, status: derived, source: price_inr / fx, url: null, date: "2026-12", formula: "1320000 / 88"}
+    price_usd_card_range: {value: [8000, 8700], status: sourced, source: FreakyJolly (card only, US), url: "https://freakyjolly.com/l40s-price/", date: "2026-12"}
+    chip: l40s
+
+  - id: h100-server
+    name: 1x H100 PCIe server (80GB)
+    kind: owned
+    units: 1
+    memory_gb: {value: 80, status: sourced, source: track3b, url: "https://freakyjolly.com/h100-price/", date: "2026-12"}
+    bandwidth_gbs: {value: 2000, status: sourced, source: track3b (PCIe), url: "https://freakyjolly.com/h100-price/", date: "2026-12"}
+    power_w: {value: 1200, status: estimate, source: track3b (server; GPU 350W sourced), url: null, date: "2026-12"}
+    price_inr: {value: 4400000, status: estimate, source: track3b landed server, url: "https://freakyjolly.com/h100-price/", date: "2026-12"}
+    price_usd: {value: 50000, status: derived, source: price_inr / fx, url: null, date: "2026-12", formula: "4400000 / 88"}
+    price_usd_card: {value: 40000, status: sourced, source: FreakyJolly (card only, US, approx.), url: "https://freakyjolly.com/h100-price/", date: "2026-12"}
+    chip: h100
+
+  - id: h200x2-server
+    name: 2x H200 server (141GB each)
+    kind: owned
+    units: 2
+    memory_gb: {value: 282, status: derived, source: track3b, url: "https://getdeploying.com/e2e-networks-vs-yotta-shakti-cloud", date: "2026-12", formula: "2 x 141"}
+    bandwidth_gbs: {value: 9600, status: derived, source: track3b (4.8 TB/s each), url: null, date: "2026-12", formula: "2 x 4800", note: "Sum of both GPUs; tensor-parallel efficiency not modelled."}
+    power_w: {value: 2000, status: estimate, source: track3b, url: null, date: "2026-12"}
+    price_inr: {value: 9680000, status: estimate, source: track3b, url: null, date: "2026-12"}
+    price_usd: {value: 110000, status: derived, source: price_inr / fx, url: null, date: "2026-12", formula: "9680000 / 88"}
+    chip: h200
+
+  - id: dgx-station-gb300
+    name: NVIDIA DGX Station (GB300)
+    kind: owned
+    units: 1
+    memory_gb: {value: 748, status: sourced, source: track3b (252GB HBM3e + 496GB CPU RAM), url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    gpu_memory_gb: {value: 252, status: sourced, source: track3b, url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    bandwidth_gbs: {value: 7100, status: sourced, source: track3b (HBM3e), url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    power_w: {value: 1600, status: sourced, source: track3b (supply), url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12"}
+    price_usd: {value: 94231, status: sourced, source: Mulligan Compute (low end of US 94,231-140,735), url: "https://mulligancompute.com/prices/dgx-station-price/", date: "2026-12"}
+    price_usd_high: {value: 140735, status: sourced, source: Mulligan Compute (high end), url: "https://mulligancompute.com/prices/dgx-station-price/", date: "2026-12"}
+    price_inr: {value: 8700000, status: estimate, source: track3b landed, cheapest, 0% BCD, url: "https://mulligancompute.com/prices/dgx-station-price/", date: "2026-12"}
+    chip: gb300
+
+  - id: rent-l40s-e2e
+    name: Rented 1x L40S, E2E Networks India (24/7)
+    kind: rented
+    units: 1
+    memory_gb: {value: 48, status: sourced, source: track3b, url: "https://getdeploying.com/e2e-networks-vs-yotta-shakti-cloud", date: "2026-12"}
+    bandwidth_gbs: {value: 864, status: sourced, source: track3b, url: "https://getdeploying.com/e2e-networks-vs-yotta-shakti-cloud", date: "2026-12"}
+    rent_usd_per_hr: {value: 1.10, status: sourced, source: getdeploying (E2E vs Yotta), url: "https://getdeploying.com/e2e-networks-vs-yotta-shakti-cloud", date: "2026-12-19"}
+    rent_inr_per_hr: {value: 96.8, status: derived, source: rent x fx, url: "https://getdeploying.com/e2e-networks-vs-yotta-shakti-cloud", date: "2026-12-19", formula: "1.10 x 88"}
+    chip: l40s
+    proxy_note: "Throughput proxied from the L40S server / RTX PRO 6000 class where no L40S measurement exists."
+
+  - id: rent-h100-yotta
+    name: Rented 1x H100, Yotta India (24/7)
+    kind: rented
+    units: 1
+    memory_gb: {value: 80, status: sourced, source: track3 section 2.2, url: "https://indiagpu.com/gpus/h100/", date: "2026-12-24"}
+    bandwidth_gbs: {value: 3350, status: sourced, source: track3 section 2.2 (H100 SXM HBM3), url: "https://indiagpu.com/gpus/h100/", date: "2026-12-24"}
+    rent_inr_per_hr: {value: 264, status: sourced, source: IndiaGPU H100 tracker, url: "https://indiagpu.com/gpus/h100/", date: "2026-12-24"}
+    rent_usd_per_hr: {value: 3.0, status: derived, source: rent / fx, url: "https://indiagpu.com/gpus/h100/", date: "2026-12-24", formula: "264 / 88"}
+    chip: h100
+
+  - id: rent-h200x2-e2e
+    name: Rented 2x H200, E2E Networks India (24/7)
+    kind: rented
+    units: 2
+    memory_gb: {value: 282, status: derived, source: track3 section 2.2, url: "https://getdeploying.com/e2e-networks-vs-yotta-shakti-cloud", date: "2026-12", formula: "2 x 141"}
+    bandwidth_gbs: {value: 9600, status: derived, source: track3 (4.8 TB/s each), url: null, date: "2026-12", formula: "2 x 4800"}
+    rent_usd_per_hr: {value: 10.84, status: sourced, source: track3 section 2.2 (2x H200 on E2E), url: null, date: "2026-12"}
+    rent_inr_per_hr: {value: 953.92, status: derived, source: rent x fx, url: null, date: "2026-12", formula: "10.84 x 88"}
+    chip: h200

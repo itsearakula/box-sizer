@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>box-sizer: how many users can one box serve?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>box-sizer</h1>
+  <p>How many finance / knowledge-work users can one box serve on a local agent workload, and what does it cost per seat vs a cloud API?</p>
+  <p class="small">Runs entirely in your browser. Every input number carries a source and date; modelled speeds are labelled. <a href="https://github.com/itsearakula/box-sizer">GitHub</a></p>
+</header>
+<main>
+<section class="controls">
+  <label>Users: <output id="usersOut">25</output>
+    <input type="range" id="users" min="5" max="250" step="1" value="25"></label>
+  <label>Workload
+    <select id="workload">
+      <option value="finance-analyst">Finance analyst day (mix: 15 short + 4 diligence)</option>
+      <option value="chat">Chat / short Q&amp;A</option>
+      <option value="doc-qa">Document Q&amp;A</option>
+      <option value="dataroom" selected>Data-room diligence</option>
+      <option value="long-context">Long context (128K)</option>
+    </select></label>
+  <label>Model
+    <select id="model">
+      <option value="qwen-35b-a3b">Qwen 35B-A3B MoE</option>
+      <option value="qwen-27b-dense">Qwen 27B dense</option>
+      <option value="gpt-oss-120b">gpt-oss-120b</option>
+      <option value="deepseek-v4.1-flash">DeepSeek-V4.1-Flash 763B</option>
+    </select></label>
+  <label>Quant
+    <select id="bits">
+      <option value="2">2-bit</option>
+      <option value="4" selected>4-bit</option>
+      <option value="8">8-bit</option>
+      <option value="16">16-bit</option>
+    </select></label>
+  <label>Context override (input tokens, blank = workload default)
+    <input type="number" id="context" min="256" step="256" placeholder="default"></label>
+  <label>Max time to first token: <output id="ttftOut">30</output> s
+    <input type="range" id="ttft" min="5" max="120" step="1" value="30"></label>
+  <label>Min decode speed: <output id="decOut">10</output> tok/s per user
+    <input type="range" id="dec" min="2" max="40" step="1" value="10"></label>
+  <label>Peak share of seats active: <output id="peakOut">15</output>%
+    <input type="range" id="peak" min="5" max="50" step="1" value="15"></label>
+  <label>Cloud API price, Rs per 1M tokens (in / out)
+    <span class="pair"><input type="number" id="apiIn" value="10" step="1"> <input type="number" id="apiOut" value="25" step="1"></span></label>
+</section>
+<section>
+  <p id="summary" class="summary"></p>
+  <table id="results">
+    <thead><tr>
+      <th>Box</th><th>Fits</th><th>Concurrent</th><th>Users served</th><th>Boxes needed</th>
+      <th>Cost / seat / month</th><th>vs cloud API</th><th>Limited by</th><th>Speed basis</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="small">Cost / seat = monthly box cost (purchase / 36 months + power, or 24/7 rental) x boxes needed / users. Cloud API default: Sarvam 105B at Rs 10 / Rs 25 per 1M input / output tokens. Rs 88 = $1 (assumption).</p>
+</section>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

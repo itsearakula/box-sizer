@@ -1,0 +1,50 @@
+# Models. Status labels as in hardware.yaml.
+models:
+  - id: qwen-35b-a3b
+    name: Qwen 35B-A3B MoE (Qwen3.6 / Qwen4 class)
+    total_params_b: {value: 35, status: sourced, source: track3 section 2.1 (35B MoE, 3B active), url: "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/", date: "2026-11"}
+    active_params_b: {value: 3, status: sourced, source: track3 section 2.1, url: "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/", date: "2026-11"}
+    weights_gb:
+      "4": {value: 22, status: sourced, source: track3 section 2.1 (NVFP4, 22 GB weights), url: "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/", date: "2026-11"}
+      "8": {value: 38.5, status: estimate, source: formula, url: null, date: "2026-12", formula: "weights_4bit x 8/4 = 22 x 2"}
+      "16": {value: 77, status: estimate, source: formula, url: null, date: "2026-12", formula: "weights_4bit x 16/4 = 22 x 4"}
+    kv_anchor:
+      concurrency: 6
+      context_tokens: 64000
+      usable_fraction: 0.75
+      reference_memory_gb: 128
+      status: estimate
+      formula: "KV budget on DGX Spark = 128 GB x 0.75 usable - 22 GB weights; assume the top of the sourced 3-6 heavy-job range (6) at 64K context fills it. kv_bytes_per_token = (128 x 0.75 - 22) x 1e9 / (6 x 64000)"
+      basis: "track3 section 2.1: one DGX Spark limited to 3-6 simultaneous heavy data-room jobs (32K-128K prompts) before TTFT exceeds 30-60 s or KV cache swaps"
+      basis_url: "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/"
+
+  - id: qwen-27b-dense
+    name: Qwen 27B dense
+    total_params_b: {value: 27, status: sourced, source: track3 section 2.1 (Qwen3.8-27B), url: "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/", date: "2026-11"}
+    active_params_b: {value: 27, status: derived, source: dense model, url: null, date: "2026-11", formula: "active = total for dense"}
+    weights_gb:
+      "4": {value: 13.5, status: estimate, source: formula, url: null, date: "2026-12", formula: "27e9 params x 4 bit / 8"}
+      "8": {value: 27, status: estimate, source: formula, url: null, date: "2026-12", formula: "27e9 x 8 / 8"}
+      "16": {value: 54, status: estimate, source: formula, url: null, date: "2026-12", formula: "27e9 x 16 / 8"}
+    kv_anchor: same_as_35b_a3b
+
+  - id: gpt-oss-120b
+    name: gpt-oss-120b MoE
+    total_params_b: {value: 120, status: derived, source: model name, url: null, date: "2026-12", formula: "name"}
+    weights_gb:
+      "4": {value: 66.5, status: derived, source: track3b (fits DGX Spark at approx 63-70 GB), url: "https://gpuwerk.com/dgx-spark/vs/dgx-station/", date: "2026-12", formula: "midpoint of 63 and 70"}
+      "8": {value: 120, status: estimate, source: formula, url: null, date: "2026-12", formula: "120e9 x 8 / 8"}
+      "16": {value: 240, status: estimate, source: formula, url: null, date: "2026-12", formula: "120e9 x 16 / 8"}
+    kv_anchor: same_as_35b_a3b
+    note: "KV per token not published in research; reuses the 35B-A3B anchor (estimate)."
+
+  - id: deepseek-v4.1-flash
+    name: DeepSeek-V4.1-Flash (763B MoE)
+    total_params_b: {value: 763, status: sourced, source: track3 section 1.1, url: null, date: "2026-12"}
+    weights_gb:
+      "2": {value: 190.75, status: estimate, source: formula, url: null, date: "2026-12", formula: "763e9 x 2 / 8"}
+      "4": {value: 381.5, status: estimate, source: formula, url: null, date: "2026-12", formula: "763e9 x 4 / 8"}
+      "8": {value: 763, status: estimate, source: formula, url: null, date: "2026-12", formula: "763e9 x 8 / 8"}
+    kv_anchor: same_as_35b_a3b
+    note: "No throughput benchmark for this model in the research; speeds are scaled from the 35B-A3B class by active params (estimate)."
+    active_params_b: null

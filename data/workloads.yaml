@@ -1,0 +1,52 @@
+# Workload profiles and usage assumptions.
+# Token counts from track3 section 2.2 usage assumptions unless stated.
+workloads:
+  chat:
+    name: Chat / short Q&A
+    input_tokens: {value: 2000, status: estimate, source: "track3 section 2.2: short Q&A/email queries ~2K input, 400 output", url: null, date: "2026-12"}
+    output_tokens: {value: 400, status: estimate, source: track3 section 2.2, url: null, date: "2026-12"}
+    tasks_per_user_per_day: {value: 15, status: estimate, source: "track3 section 2.2: ~15 short queries/day", url: null, date: "2026-12"}
+  doc-qa:
+    name: Document Q&A
+    input_tokens: {value: 8000, status: estimate, source: "box-sizer assumption: between short Q&A (2K) and diligence (30K)", url: null, date: "2026-12"}
+    output_tokens: {value: 800, status: estimate, source: box-sizer assumption, url: null, date: "2026-12"}
+    tasks_per_user_per_day: {value: 10, status: estimate, source: box-sizer assumption, url: null, date: "2026-12"}
+  dataroom:
+    name: Data-room diligence
+    input_tokens: {value: 47000, status: estimate, source: "track3 section 2.2: heavy diligence 30K-64K input, 2K output; midpoint", url: null, date: "2026-12", formula: "(30000 + 64000) / 2"}
+    output_tokens: {value: 2000, status: estimate, source: track3 section 2.2, url: null, date: "2026-12"}
+    tasks_per_user_per_day: {value: 4, status: estimate, source: "track3 section 2.2: ~4 heavy diligence jobs/day", url: null, date: "2026-12"}
+  long-context:
+    name: Long context (full agreements)
+    input_tokens: {value: 128000, status: estimate, source: "track3 section 2.1: data-room prompts push 32K-128K input tokens", url: null, date: "2026-12"}
+    output_tokens: {value: 2000, status: estimate, source: track3 section 2.2 (heavy job output), url: null, date: "2026-12"}
+    tasks_per_user_per_day: {value: 4, status: estimate, source: track3 section 2.2, url: null, date: "2026-12"}
+
+mixes:
+  finance-analyst:
+    name: Finance analyst day (default)
+    chat: 15
+    dataroom: 4
+    note: "Weights are tasks per analyst per day from track3 section 2.2 (15 short + 4 heavy)."
+
+usage:
+  peak_concurrency_fraction: {value: 0.15, status: estimate, source: "track3 section 2.1 and track3b section 1.1: peak concurrency ~15% of seats", url: null, date: "2026-12"}
+  workdays_per_month: {value: 22, status: estimate, source: box-sizer assumption, url: null, date: "2026-12"}
+  hours_per_month: {value: 730, status: derived, source: track3b section 3.1 uses 730 h/month, url: null, date: "2026-12"}
+  amortisation_months: {value: 36, status: estimate, source: track3b (3-year lifetime, 36-month lease), url: null, date: "2026-12"}
+  power_inr_per_kwh: {value: 10, status: estimate, source: track3b section 1.1, url: null, date: "2026-12"}
+  avg_power_fraction: {value: 0.45, status: estimate, source: "track3b section 1.1: average draw 45% of rated", url: null, date: "2026-12"}
+
+defaults:
+  max_ttft_s: {value: 30, status: estimate, source: "track3 section 2.1 lower bound of the 30-60 s TTFT limit", url: null, date: "2026-12"}
+  min_decode_tps: {value: 10, status: estimate, source: box-sizer assumption (reading speed floor), url: null, date: "2026-12"}
+
+cloud_apis:
+  - id: sarvam-105b
+    name: Sarvam 105B API (India-hosted)
+    inr_per_m_input: {value: 10, status: sourced, source: track3 section 1.2, url: "https://docs.sarvam.ai/api/getting-started/models/openweight", date: "2026-12"}
+    inr_per_m_output: {value: 25, status: sourced, source: track3 section 1.2, url: "https://docs.sarvam.ai/api/getting-started/models/openweight", date: "2026-12"}
+
+seat_anchors:
+  - {name: "Microsoft 365 Copilot (India)", inr_per_seat_month: 1745, status: sourced, url: "https://www.thetechbag.com/blog/copilot-metered-billing-default-resellers-india", date: "2026-12"}
+  - {name: "Hebbia entry", inr_per_seat_month: 22000, usd_per_seat_month: 250, status: "sourced, 3rd-party", url: "https://www.cubbie.com/compare/hebbia-vs-rogo", date: "2026-12"}

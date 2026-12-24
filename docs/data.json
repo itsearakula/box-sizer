@@ -1,0 +1,1503 @@
+{
+ "hardware": {
+  "meta": {
+   "research_compiled": "2026-12-25",
+   "fx_inr_per_usd": {
+    "value": 88,
+    "status": "estimate",
+    "source": "track3b section 1.1",
+    "url": null,
+    "date": "2026-12-25",
+    "note": "Not re-verified; track3 used 85."
+   }
+  },
+  "hardware": [
+   {
+    "id": "dgx-spark",
+    "name": "NVIDIA DGX Spark (GB10)",
+    "kind": "owned",
+    "units": 1,
+    "memory_gb": {
+     "value": 128,
+     "status": "sourced",
+     "source": "GPUwerk",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 273,
+     "status": "sourced",
+     "source": "GPUwerk",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "power_w": {
+     "value": 240,
+     "status": "sourced",
+     "source": "GPUwerk (supply rating)",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "price_inr": {
+     "value": 775000,
+     "status": "sourced",
+     "source": "ITNET (ex-GST)",
+     "url": "https://itnetinfo.com/dgx-spark",
+     "date": "2026-12"
+    },
+    "price_usd": {
+     "value": 8807,
+     "status": "derived",
+     "source": "price_inr / fx",
+     "url": "https://itnetinfo.com/dgx-spark",
+     "date": "2026-12",
+     "formula": "775000 / 88"
+    },
+    "price_usd_listed": {
+     "value": 6950,
+     "status": "sourced",
+     "source": "track3 section 2.2 table",
+     "url": null,
+     "date": "2026-12"
+    },
+    "chip": "gb10"
+   },
+   {
+    "id": "hp-zgx-nano",
+    "name": "HP ZGX Nano G1n (GB10)",
+    "kind": "owned",
+    "units": 1,
+    "memory_gb": {
+     "value": 128,
+     "status": "sourced",
+     "source": "GPUwerk (same GB10 as Spark)",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 273,
+     "status": "sourced",
+     "source": "GPUwerk (same GB10 as Spark)",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "power_w": {
+     "value": 240,
+     "status": "estimate",
+     "source": "track3b (240W class)",
+     "url": null,
+     "date": "2026-12"
+    },
+    "price_inr": {
+     "value": 720000,
+     "status": "sourced",
+     "source": "ITNET",
+     "url": "https://itnetinfo.com/ai-workstations",
+     "date": "2026-12"
+    },
+    "price_usd": {
+     "value": 8182,
+     "status": "derived",
+     "source": "price_inr / fx",
+     "url": "https://itnetinfo.com/ai-workstations",
+     "date": "2026-12",
+     "formula": "720000 / 88"
+    },
+    "chip": "gb10"
+   },
+   {
+    "id": "dell-pro-max-gb10",
+    "name": "Dell Pro Max with GB10",
+    "kind": "owned",
+    "units": 1,
+    "memory_gb": {
+     "value": 128,
+     "status": "sourced",
+     "source": "GPUwerk (same GB10 as Spark)",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 273,
+     "status": "sourced",
+     "source": "GPUwerk (same GB10 as Spark)",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "power_w": {
+     "value": 240,
+     "status": "estimate",
+     "source": "track3b (240W class)",
+     "url": null,
+     "date": "2026-12"
+    },
+    "price_inr": null,
+    "price_usd": null,
+    "price_note": "Price on request in India (ITNET, https://itnetinfo.com/dell-pro-max-gb10). Sizing works; cost is not computed.",
+    "chip": "gb10"
+   },
+   {
+    "id": "asus-gx10",
+    "name": "ASUS Ascent GX10 (GB10)",
+    "kind": "owned",
+    "units": 1,
+    "memory_gb": {
+     "value": 128,
+     "status": "sourced",
+     "source": "GPUwerk (same GB10 as Spark)",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 273,
+     "status": "sourced",
+     "source": "GPUwerk (same GB10 as Spark)",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "power_w": {
+     "value": 180,
+     "status": "sourced",
+     "source": "Gizmochina (max draw)",
+     "url": "https://www.gizmochina.com/2025/11/30/asus-ascent-gx10-ai-desktop-supercomputer-india/",
+     "date": "2025-11-30"
+    },
+    "price_inr": {
+     "value": 450000,
+     "status": "sourced",
+     "source": "Gizmochina (MRP at India launch; current price not re-checked)",
+     "url": "https://www.gizmochina.com/2025/11/30/asus-ascent-gx10-ai-desktop-supercomputer-india/",
+     "date": "2025-12"
+    },
+    "price_usd": {
+     "value": 5114,
+     "status": "derived",
+     "source": "price_inr / fx",
+     "url": "https://www.gizmochina.com/2025/11/30/asus-ascent-gx10-ai-desktop-supercomputer-india/",
+     "date": "2025-12",
+     "formula": "450000 / 88"
+    },
+    "chip": "gb10"
+   },
+   {
+    "id": "lenovo-pgx",
+    "name": "Lenovo ThinkStation PGX (GB10, 1TB)",
+    "kind": "owned",
+    "units": 1,
+    "memory_gb": {
+     "value": 128,
+     "status": "sourced",
+     "source": "GPUwerk (same GB10 as Spark)",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 273,
+     "status": "sourced",
+     "source": "GPUwerk (same GB10 as Spark)",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "power_w": {
+     "value": 240,
+     "status": "estimate",
+     "source": "track3b (240W class)",
+     "url": null,
+     "date": "2026-12"
+    },
+    "price_inr": {
+     "value": 790999,
+     "status": "sourced",
+     "source": "PCKumar",
+     "url": "https://pckumar.in/datacenters/product/lenovo-thinkstation-pgx_1tb/",
+     "date": "2026-12"
+    },
+    "price_usd": {
+     "value": 8989,
+     "status": "derived",
+     "source": "price_inr / fx",
+     "url": "https://pckumar.in/datacenters/product/lenovo-thinkstation-pgx_1tb/",
+     "date": "2026-12",
+     "formula": "790999 / 88"
+    },
+    "chip": "gb10"
+   },
+   {
+    "id": "gmktec-strix-halo",
+    "name": "GMKtec EVO-X2 128GB (Ryzen AI Max+ 395)",
+    "kind": "owned",
+    "units": 1,
+    "memory_gb": {
+     "value": 128,
+     "status": "sourced",
+     "source": "Tinker AI",
+     "url": "https://tinker-ai.com/guides/amd-strix-halo-128gb-unified-memory-local-llm/",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 256,
+     "status": "sourced",
+     "source": "Tinker AI (approx.)",
+     "url": "https://tinker-ai.com/guides/amd-strix-halo-128gb-unified-memory-local-llm/",
+     "date": "2026-12"
+    },
+    "power_w": {
+     "value": 140,
+     "status": "estimate",
+     "source": "track3b",
+     "url": null,
+     "date": "2026-12"
+    },
+    "price_inr": {
+     "value": 511000,
+     "status": "derived",
+     "source": "syga.in listing 602826 incl. GST; ex-GST figure from track3b",
+     "url": null,
+     "date": "2026-12",
+     "formula": "track3b: approx 5.11L ex-GST"
+    },
+    "price_inr_incl_gst": {
+     "value": 602826,
+     "status": "sourced",
+     "source": "syga.in product listing (no URL in research file)",
+     "url": null,
+     "date": "2026-12"
+    },
+    "price_usd": {
+     "value": 5807,
+     "status": "derived",
+     "source": "price_inr / fx",
+     "url": null,
+     "date": "2026-12",
+     "formula": "511000 / 88"
+    },
+    "chip": "strix-halo"
+   },
+   {
+    "id": "framework-desktop",
+    "name": "Framework Desktop 128GB (Ryzen AI Max+ 395)",
+    "kind": "owned",
+    "units": 1,
+    "memory_gb": {
+     "value": 128,
+     "status": "sourced",
+     "source": "Tinker AI (same Strix Halo class)",
+     "url": "https://tinker-ai.com/guides/amd-strix-halo-128gb-unified-memory-local-llm/",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 256,
+     "status": "sourced",
+     "source": "Tinker AI (same Strix Halo class)",
+     "url": "https://tinker-ai.com/guides/amd-strix-halo-128gb-unified-memory-local-llm/",
+     "date": "2026-12"
+    },
+    "power_w": {
+     "value": 140,
+     "status": "estimate",
+     "source": "track3b",
+     "url": null,
+     "date": "2026-12"
+    },
+    "price_usd": {
+     "value": 3449,
+     "status": "sourced",
+     "source": "Silicon Index (US list)",
+     "url": "https://thesiliconindex.com/products/framework-desktop-395-128gb/",
+     "date": "2026-12-24"
+    },
+    "price_inr_low": {
+     "value": 319000,
+     "status": "estimate",
+     "source": "track3b landed cost",
+     "0% BCD": null,
+     "url": "https://thesiliconindex.com/products/framework-desktop-395-128gb/",
+     "date": "2026-12",
+     "formula": "3449 x 88 x 1.05 freight; IGST excluded"
+    },
+    "price_inr": {
+     "value": 389000,
+     "status": "estimate",
+     "source": "track3b landed cost",
+     "20% BCD + SWS (conservative)": null,
+     "url": "https://thesiliconindex.com/products/framework-desktop-395-128gb/",
+     "date": "2026-12",
+     "formula": "landed with 20% BCD + 10% SWS + 5% freight; IGST excluded"
+    },
+    "chip": "strix-halo"
+   },
+   {
+    "id": "ryzen-ai-max-pro-495",
+    "name": "Ryzen AI Max+ PRO 495 192GB mini-PC (from Beelink)",
+    "kind": "owned",
+    "units": 1,
+    "memory_gb": {
+     "value": 192,
+     "status": "sourced",
+     "source": "track3b",
+     "url": "https://minipc.sh/processors/amd-ryzen-ai-max-plus-pro-495",
+     "date": "2026-12"
+    },
+    "usable_memory_gb": {
+     "value": 144,
+     "status": "sourced",
+     "source": "aipc.deals (usable for models)",
+     "url": "https://aipc.deals/ryzen-ai-max-pcs",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 273,
+     "status": "estimate",
+     "source": "track3b",
+     "url": null,
+     "date": "2026-12"
+    },
+    "power_w": {
+     "value": 300,
+     "status": "sourced",
+     "source": "Gizmochina (adapter)",
+     "url": "https://gizmochina.com/2026/12/24/chuwi-starts-global-sales-of-the-unibox-series-with-a-192gb-local-ai-mini-pc/",
+     "date": "2026-12-24"
+    },
+    "price_usd": {
+     "value": 4599,
+     "status": "sourced",
+     "source": "minipc.sh (Beelink",
+     "from)": null,
+     "url": "https://minipc.sh/processors/amd-ryzen-ai-max-plus-pro-495",
+     "date": "2026-12"
+    },
+    "price_inr_low": {
+     "value": 425000,
+     "status": "estimate",
+     "source": "track3b landed",
+     "url": null,
+     "date": "2026-12"
+    },
+    "price_inr": {
+     "value": 680000,
+     "status": "estimate",
+     "source": "track3b landed (upper end of range)",
+     "url": null,
+     "date": "2026-12"
+    },
+    "chip": "strix-halo",
+    "note": "Throughput proxied from Strix Halo 128GB measurements, scaled by bandwidth."
+   },
+   {
+    "id": "mac-studio-m5-ultra",
+    "name": "Apple Mac Studio M5 Ultra (512GB config)",
+    "kind": "owned",
+    "units": 1,
+    "memory_gb": {
+     "value": 512,
+     "status": "sourced",
+     "source": "Times of India (up to 512GB)",
+     "url": "https://timesofindia.indiatimes.com/technology/tech-news/apple-upgrades-mac-studio-with-m5-ultra-up-to-512gb-memory/articleshow/133512308.cms",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 1200,
+     "status": "sourced",
+     "source": "Times of India",
+     "url": "https://timesofindia.indiatimes.com/technology/tech-news/apple-upgrades-mac-studio-with-m5-ultra-up-to-512gb-memory/articleshow/133512308.cms",
+     "date": "2026-12"
+    },
+    "power_w": {
+     "value": 375,
+     "status": "estimate",
+     "source": "track3b range 270-480W",
+     "url": null,
+     "date": "2026-12",
+     "formula": "midpoint of 270 and 480"
+    },
+    "price_inr": {
+     "value": 1500000,
+     "status": "estimate",
+     "source": "track3b (512GB India price not found)",
+     "url": "https://www.avinashtech.com/mac-studio-m5-ultra-price-india/",
+     "date": "2026-12"
+    },
+    "price_inr_base_96gb": {
+     "value": 629900,
+     "status": "sourced",
+     "source": "Avinashtech (from",
+     "96GB)": null,
+     "url": "https://www.avinashtech.com/mac-studio-m5-ultra-price-india/",
+     "date": "2026-12"
+    },
+    "price_usd": {
+     "value": 17045,
+     "status": "derived",
+     "source": "price_inr / fx",
+     "url": null,
+     "date": "2026-12",
+     "formula": "1500000 / 88"
+    },
+    "chip": "m5-ultra",
+    "note": "macOS serving (MLX) is weaker for many concurrent users (track3b)."
+   },
+   {
+    "id": "tt-quietbox-2",
+    "name": "Tenstorrent TT-QuietBox 2",
+    "kind": "owned",
+    "units": 1,
+    "memory_gb": {
+     "value": 128,
+     "status": "sourced",
+     "source": "Tokenstead",
+     "url": "https://tokenstead.ai/hardware/53",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 1024,
+     "status": "sourced",
+     "source": "Tokenstead",
+     "url": "https://tokenstead.ai/hardware/53",
+     "date": "2026-12"
+    },
+    "power_w": {
+     "value": 600,
+     "status": "sourced",
+     "source": "track3b",
+     "url": "https://tenstorrent.com/hardware/tt-quietbox",
+     "date": "2026-12"
+    },
+    "price_usd": {
+     "value": 9999,
+     "status": "sourced",
+     "source": "Tenstorrent (MSRP)",
+     "url": "https://tenstorrent.com/hardware/tt-quietbox",
+     "date": "2026-12"
+    },
+    "price_inr_low": {
+     "value": 920000,
+     "status": "estimate",
+     "source": "track3b landed",
+     "url": null,
+     "date": "2026-12"
+    },
+    "price_inr": {
+     "value": 1130000,
+     "status": "estimate",
+     "source": "track3b landed (upper end)",
+     "url": null,
+     "date": "2026-12"
+    },
+    "chip": "blackhole",
+    "note": "No published throughput benchmark in the research; all speed figures are bandwidth-scaled estimates."
+   },
+   {
+    "id": "rtx-pro-6000-ws",
+    "name": "RTX PRO 6000 Blackwell workstation (96GB)",
+    "kind": "owned",
+    "units": 1,
+    "memory_gb": {
+     "value": 96,
+     "status": "sourced",
+     "source": "track3b",
+     "url": "https://www.localmaxxing.com/en/inference-benchmarks/cmvq99uqd0x59ng010krl0m2r",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 1792,
+     "status": "sourced",
+     "source": "track3b",
+     "url": "https://gpuprix.com/india/gpus/rtx-pro-6000-blackwell",
+     "date": "2026-12"
+    },
+    "power_w": {
+     "value": 1000,
+     "status": "estimate",
+     "source": "track3b (system; GPU alone 600W sourced)",
+     "url": null,
+     "date": "2026-12"
+    },
+    "price_inr_card": {
+     "value": 2799499,
+     "status": "sourced",
+     "source": "GPUPricex (card only)",
+     "url": "https://gpuprix.com/india/gpus/rtx-pro-6000-blackwell",
+     "date": "2026-12"
+    },
+    "price_inr": {
+     "value": 3250000,
+     "status": "estimate",
+     "source": "track3b (card + chassis approx 4.5L)",
+     "url": "https://gpuprix.com/india/gpus/rtx-pro-6000-blackwell",
+     "date": "2026-12",
+     "formula": "2799499 + ~450000"
+    },
+    "price_usd": {
+     "value": 36932,
+     "status": "derived",
+     "source": "price_inr / fx",
+     "url": null,
+     "date": "2026-12",
+     "formula": "3250000 / 88"
+    },
+    "chip": "rtx-pro-6000"
+   },
+   {
+    "id": "l40s-server",
+    "name": "1x L40S rack server (48GB)",
+    "kind": "owned",
+    "units": 1,
+    "memory_gb": {
+     "value": 48,
+     "status": "sourced",
+     "source": "track3b",
+     "url": "https://freakyjolly.com/l40s-price/",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 864,
+     "status": "sourced",
+     "source": "track3b",
+     "url": "https://freakyjolly.com/l40s-price/",
+     "date": "2026-12"
+    },
+    "power_w": {
+     "value": 900,
+     "status": "estimate",
+     "source": "track3b (server; GPU 350W)",
+     "url": null,
+     "date": "2026-12"
+    },
+    "price_inr": {
+     "value": 1320000,
+     "status": "estimate",
+     "source": "track3b landed server",
+     "url": "https://freakyjolly.com/l40s-price/",
+     "date": "2026-12"
+    },
+    "price_usd": {
+     "value": 15000,
+     "status": "derived",
+     "source": "price_inr / fx",
+     "url": null,
+     "date": "2026-12",
+     "formula": "1320000 / 88"
+    },
+    "price_usd_card_range": {
+     "value": [
+      8000,
+      8700
+     ],
+     "status": "sourced",
+     "source": "FreakyJolly (card only",
+     "US)": null,
+     "url": "https://freakyjolly.com/l40s-price/",
+     "date": "2026-12"
+    },
+    "chip": "l40s"
+   },
+   {
+    "id": "h100-server",
+    "name": "1x H100 PCIe server (80GB)",
+    "kind": "owned",
+    "units": 1,
+    "memory_gb": {
+     "value": 80,
+     "status": "sourced",
+     "source": "track3b",
+     "url": "https://freakyjolly.com/h100-price/",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 2000,
+     "status": "sourced",
+     "source": "track3b (PCIe)",
+     "url": "https://freakyjolly.com/h100-price/",
+     "date": "2026-12"
+    },
+    "power_w": {
+     "value": 1200,
+     "status": "estimate",
+     "source": "track3b (server; GPU 350W sourced)",
+     "url": null,
+     "date": "2026-12"
+    },
+    "price_inr": {
+     "value": 4400000,
+     "status": "estimate",
+     "source": "track3b landed server",
+     "url": "https://freakyjolly.com/h100-price/",
+     "date": "2026-12"
+    },
+    "price_usd": {
+     "value": 50000,
+     "status": "derived",
+     "source": "price_inr / fx",
+     "url": null,
+     "date": "2026-12",
+     "formula": "4400000 / 88"
+    },
+    "price_usd_card": {
+     "value": 40000,
+     "status": "sourced",
+     "source": "FreakyJolly (card only",
+     "US": null,
+     "approx.)": null,
+     "url": "https://freakyjolly.com/h100-price/",
+     "date": "2026-12"
+    },
+    "chip": "h100"
+   },
+   {
+    "id": "h200x2-server",
+    "name": "2x H200 server (141GB each)",
+    "kind": "owned",
+    "units": 2,
+    "memory_gb": {
+     "value": 282,
+     "status": "derived",
+     "source": "track3b",
+     "url": "https://getdeploying.com/e2e-networks-vs-yotta-shakti-cloud",
+     "date": "2026-12",
+     "formula": "2 x 141"
+    },
+    "bandwidth_gbs": {
+     "value": 9600,
+     "status": "derived",
+     "source": "track3b (4.8 TB/s each)",
+     "url": null,
+     "date": "2026-12",
+     "formula": "2 x 4800",
+     "note": "Sum of both GPUs; tensor-parallel efficiency not modelled."
+    },
+    "power_w": {
+     "value": 2000,
+     "status": "estimate",
+     "source": "track3b",
+     "url": null,
+     "date": "2026-12"
+    },
+    "price_inr": {
+     "value": 9680000,
+     "status": "estimate",
+     "source": "track3b",
+     "url": null,
+     "date": "2026-12"
+    },
+    "price_usd": {
+     "value": 110000,
+     "status": "derived",
+     "source": "price_inr / fx",
+     "url": null,
+     "date": "2026-12",
+     "formula": "9680000 / 88"
+    },
+    "chip": "h200"
+   },
+   {
+    "id": "dgx-station-gb300",
+    "name": "NVIDIA DGX Station (GB300)",
+    "kind": "owned",
+    "units": 1,
+    "memory_gb": {
+     "value": 748,
+     "status": "sourced",
+     "source": "track3b (252GB HBM3e + 496GB CPU RAM)",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "gpu_memory_gb": {
+     "value": 252,
+     "status": "sourced",
+     "source": "track3b",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 7100,
+     "status": "sourced",
+     "source": "track3b (HBM3e)",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "power_w": {
+     "value": 1600,
+     "status": "sourced",
+     "source": "track3b (supply)",
+     "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+     "date": "2026-12"
+    },
+    "price_usd": {
+     "value": 94231,
+     "status": "sourced",
+     "source": "Mulligan Compute (low end of US 94",
+     "231-140": null,
+     "735)": null,
+     "url": "https://mulligancompute.com/prices/dgx-station-price/",
+     "date": "2026-12"
+    },
+    "price_usd_high": {
+     "value": 140735,
+     "status": "sourced",
+     "source": "Mulligan Compute (high end)",
+     "url": "https://mulligancompute.com/prices/dgx-station-price/",
+     "date": "2026-12"
+    },
+    "price_inr": {
+     "value": 8700000,
+     "status": "estimate",
+     "source": "track3b landed",
+     "cheapest": null,
+     "0% BCD": null,
+     "url": "https://mulligancompute.com/prices/dgx-station-price/",
+     "date": "2026-12"
+    },
+    "chip": "gb300"
+   },
+   {
+    "id": "rent-l40s-e2e",
+    "name": "Rented 1x L40S, E2E Networks India (24/7)",
+    "kind": "rented",
+    "units": 1,
+    "memory_gb": {
+     "value": 48,
+     "status": "sourced",
+     "source": "track3b",
+     "url": "https://getdeploying.com/e2e-networks-vs-yotta-shakti-cloud",
+     "date": "2026-12"
+    },
+    "bandwidth_gbs": {
+     "value": 864,
+     "status": "sourced",
+     "source": "track3b",
+     "url": "https://getdeploying.com/e2e-networks-vs-yotta-shakti-cloud",
+     "date": "2026-12"
+    },
+    "rent_usd_per_hr": {
+     "value": 1.1,
+     "status": "sourced",
+     "source": "getdeploying (E2E vs Yotta)",
+     "url": "https://getdeploying.com/e2e-networks-vs-yotta-shakti-cloud",
+     "date": "2026-12-19"
+    },
+    "rent_inr_per_hr": {
+     "value": 96.8,
+     "status": "derived",
+     "source": "rent x fx",
+     "url": "https://getdeploying.com/e2e-networks-vs-yotta-shakti-cloud",
+     "date": "2026-12-19",
+     "formula": "1.10 x 88"
+    },
+    "chip": "l40s",
+    "proxy_note": "Throughput proxied from the L40S server / RTX PRO 6000 class where no L40S measurement exists."
+   },
+   {
+    "id": "rent-h100-yotta",
+    "name": "Rented 1x H100, Yotta India (24/7)",
+    "kind": "rented",
+    "units": 1,
+    "memory_gb": {
+     "value": 80,
+     "status": "sourced",
+     "source": "track3 section 2.2",
+     "url": "https://indiagpu.com/gpus/h100/",
+     "date": "2026-12-24"
+    },
+    "bandwidth_gbs": {
+     "value": 3350,
+     "status": "sourced",
+     "source": "track3 section 2.2 (H100 SXM HBM3)",
+     "url": "https://indiagpu.com/gpus/h100/",
+     "date": "2026-12-24"
+    },
+    "rent_inr_per_hr": {
+     "value": 264,
+     "status": "sourced",
+     "source": "IndiaGPU H100 tracker",
+     "url": "https://indiagpu.com/gpus/h100/",
+     "date": "2026-12-24"
+    },
+    "rent_usd_per_hr": {
+     "value": 3.0,
+     "status": "derived",
+     "source": "rent / fx",
+     "url": "https://indiagpu.com/gpus/h100/",
+     "date": "2026-12-24",
+     "formula": "264 / 88"
+    },
+    "chip": "h100"
+   },
+   {
+    "id": "rent-h200x2-e2e",
+    "name": "Rented 2x H200, E2E Networks India (24/7)",
+    "kind": "rented",
+    "units": 2,
+    "memory_gb": {
+     "value": 282,
+     "status": "derived",
+     "source": "track3 section 2.2",
+     "url": "https://getdeploying.com/e2e-networks-vs-yotta-shakti-cloud",
+     "date": "2026-12",
+     "formula": "2 x 141"
+    },
+    "bandwidth_gbs": {
+     "value": 9600,
+     "status": "derived",
+     "source": "track3 (4.8 TB/s each)",
+     "url": null,
+     "date": "2026-12",
+     "formula": "2 x 4800"
+    },
+    "rent_usd_per_hr": {
+     "value": 10.84,
+     "status": "sourced",
+     "source": "track3 section 2.2 (2x H200 on E2E)",
+     "url": null,
+     "date": "2026-12"
+    },
+    "rent_inr_per_hr": {
+     "value": 953.92,
+     "status": "derived",
+     "source": "rent x fx",
+     "url": null,
+     "date": "2026-12",
+     "formula": "10.84 x 88"
+    },
+    "chip": "h200"
+   }
+  ]
+ },
+ "models": {
+  "models": [
+   {
+    "id": "qwen-35b-a3b",
+    "name": "Qwen 35B-A3B MoE (Qwen3.6 / Qwen4 class)",
+    "total_params_b": {
+     "value": 35,
+     "status": "sourced",
+     "source": "track3 section 2.1 (35B MoE",
+     "3B active)": null,
+     "url": "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/",
+     "date": "2026-11"
+    },
+    "active_params_b": {
+     "value": 3,
+     "status": "sourced",
+     "source": "track3 section 2.1",
+     "url": "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/",
+     "date": "2026-11"
+    },
+    "weights_gb": {
+     "4": {
+      "value": 22,
+      "status": "sourced",
+      "source": "track3 section 2.1 (NVFP4",
+      "22 GB weights)": null,
+      "url": "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/",
+      "date": "2026-11"
+     },
+     "8": {
+      "value": 38.5,
+      "status": "estimate",
+      "source": "formula",
+      "url": null,
+      "date": "2026-12",
+      "formula": "weights_4bit x 8/4 = 22 x 2"
+     },
+     "16": {
+      "value": 77,
+      "status": "estimate",
+      "source": "formula",
+      "url": null,
+      "date": "2026-12",
+      "formula": "weights_4bit x 16/4 = 22 x 4"
+     }
+    },
+    "kv_anchor": {
+     "concurrency": 6,
+     "context_tokens": 64000,
+     "usable_fraction": 0.75,
+     "reference_memory_gb": 128,
+     "status": "estimate",
+     "formula": "KV budget on DGX Spark = 128 GB x 0.75 usable - 22 GB weights; assume the top of the sourced 3-6 heavy-job range (6) at 64K context fills it. kv_bytes_per_token = (128 x 0.75 - 22) x 1e9 / (6 x 64000)",
+     "basis": "track3 section 2.1: one DGX Spark limited to 3-6 simultaneous heavy data-room jobs (32K-128K prompts) before TTFT exceeds 30-60 s or KV cache swaps",
+     "basis_url": "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/"
+    }
+   },
+   {
+    "id": "qwen-27b-dense",
+    "name": "Qwen 27B dense",
+    "total_params_b": {
+     "value": 27,
+     "status": "sourced",
+     "source": "track3 section 2.1 (Qwen3.8-27B)",
+     "url": "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/",
+     "date": "2026-11"
+    },
+    "active_params_b": {
+     "value": 27,
+     "status": "derived",
+     "source": "dense model",
+     "url": null,
+     "date": "2026-11",
+     "formula": "active = total for dense"
+    },
+    "weights_gb": {
+     "4": {
+      "value": 13.5,
+      "status": "estimate",
+      "source": "formula",
+      "url": null,
+      "date": "2026-12",
+      "formula": "27e9 params x 4 bit / 8"
+     },
+     "8": {
+      "value": 27,
+      "status": "estimate",
+      "source": "formula",
+      "url": null,
+      "date": "2026-12",
+      "formula": "27e9 x 8 / 8"
+     },
+     "16": {
+      "value": 54,
+      "status": "estimate",
+      "source": "formula",
+      "url": null,
+      "date": "2026-12",
+      "formula": "27e9 x 16 / 8"
+     }
+    },
+    "kv_anchor": "same_as_35b_a3b"
+   },
+   {
+    "id": "gpt-oss-120b",
+    "name": "gpt-oss-120b MoE",
+    "total_params_b": {
+     "value": 120,
+     "status": "derived",
+     "source": "model name",
+     "url": null,
+     "date": "2026-12",
+     "formula": "name"
+    },
+    "weights_gb": {
+     "4": {
+      "value": 66.5,
+      "status": "derived",
+      "source": "track3b (fits DGX Spark at approx 63-70 GB)",
+      "url": "https://gpuwerk.com/dgx-spark/vs/dgx-station/",
+      "date": "2026-12",
+      "formula": "midpoint of 63 and 70"
+     },
+     "8": {
+      "value": 120,
+      "status": "estimate",
+      "source": "formula",
+      "url": null,
+      "date": "2026-12",
+      "formula": "120e9 x 8 / 8"
+     },
+     "16": {
+      "value": 240,
+      "status": "estimate",
+      "source": "formula",
+      "url": null,
+      "date": "2026-12",
+      "formula": "120e9 x 16 / 8"
+     }
+    },
+    "kv_anchor": "same_as_35b_a3b",
+    "note": "KV per token not published in research; reuses the 35B-A3B anchor (estimate)."
+   },
+   {
+    "id": "deepseek-v4.1-flash",
+    "name": "DeepSeek-V4.1-Flash (763B MoE)",
+    "total_params_b": {
+     "value": 763,
+     "status": "sourced",
+     "source": "track3 section 1.1",
+     "url": null,
+     "date": "2026-12"
+    },
+    "weights_gb": {
+     "2": {
+      "value": 190.75,
+      "status": "estimate",
+      "source": "formula",
+      "url": null,
+      "date": "2026-12",
+      "formula": "763e9 x 2 / 8"
+     },
+     "4": {
+      "value": 381.5,
+      "status": "estimate",
+      "source": "formula",
+      "url": null,
+      "date": "2026-12",
+      "formula": "763e9 x 4 / 8"
+     },
+     "8": {
+      "value": 763,
+      "status": "estimate",
+      "source": "formula",
+      "url": null,
+      "date": "2026-12",
+      "formula": "763e9 x 8 / 8"
+     }
+    },
+    "kv_anchor": "same_as_35b_a3b",
+    "note": "No throughput benchmark for this model in the research; speeds are scaled from the 35B-A3B class by active params (estimate).",
+    "active_params_b": null
+   }
+  ]
+ },
+ "workloads": {
+  "workloads": {
+   "chat": {
+    "name": "Chat / short Q&A",
+    "input_tokens": {
+     "value": 2000,
+     "status": "estimate",
+     "source": "track3 section 2.2: short Q&A/email queries ~2K input, 400 output",
+     "url": null,
+     "date": "2026-12"
+    },
+    "output_tokens": {
+     "value": 400,
+     "status": "estimate",
+     "source": "track3 section 2.2",
+     "url": null,
+     "date": "2026-12"
+    },
+    "tasks_per_user_per_day": {
+     "value": 15,
+     "status": "estimate",
+     "source": "track3 section 2.2: ~15 short queries/day",
+     "url": null,
+     "date": "2026-12"
+    }
+   },
+   "doc-qa": {
+    "name": "Document Q&A",
+    "input_tokens": {
+     "value": 8000,
+     "status": "estimate",
+     "source": "box-sizer assumption: between short Q&A (2K) and diligence (30K)",
+     "url": null,
+     "date": "2026-12"
+    },
+    "output_tokens": {
+     "value": 800,
+     "status": "estimate",
+     "source": "box-sizer assumption",
+     "url": null,
+     "date": "2026-12"
+    },
+    "tasks_per_user_per_day": {
+     "value": 10,
+     "status": "estimate",
+     "source": "box-sizer assumption",
+     "url": null,
+     "date": "2026-12"
+    }
+   },
+   "dataroom": {
+    "name": "Data-room diligence",
+    "input_tokens": {
+     "value": 47000,
+     "status": "estimate",
+     "source": "track3 section 2.2: heavy diligence 30K-64K input, 2K output; midpoint",
+     "url": null,
+     "date": "2026-12",
+     "formula": "(30000 + 64000) / 2"
+    },
+    "output_tokens": {
+     "value": 2000,
+     "status": "estimate",
+     "source": "track3 section 2.2",
+     "url": null,
+     "date": "2026-12"
+    },
+    "tasks_per_user_per_day": {
+     "value": 4,
+     "status": "estimate",
+     "source": "track3 section 2.2: ~4 heavy diligence jobs/day",
+     "url": null,
+     "date": "2026-12"
+    }
+   },
+   "long-context": {
+    "name": "Long context (full agreements)",
+    "input_tokens": {
+     "value": 128000,
+     "status": "estimate",
+     "source": "track3 section 2.1: data-room prompts push 32K-128K input tokens",
+     "url": null,
+     "date": "2026-12"
+    },
+    "output_tokens": {
+     "value": 2000,
+     "status": "estimate",
+     "source": "track3 section 2.2 (heavy job output)",
+     "url": null,
+     "date": "2026-12"
+    },
+    "tasks_per_user_per_day": {
+     "value": 4,
+     "status": "estimate",
+     "source": "track3 section 2.2",
+     "url": null,
+     "date": "2026-12"
+    }
+   }
+  },
+  "mixes": {
+   "finance-analyst": {
+    "name": "Finance analyst day (default)",
+    "chat": 15,
+    "dataroom": 4,
+    "note": "Weights are tasks per analyst per day from track3 section 2.2 (15 short + 4 heavy)."
+   }
+  },
+  "usage": {
+   "peak_concurrency_fraction": {
+    "value": 0.15,
+    "status": "estimate",
+    "source": "track3 section 2.1 and track3b section 1.1: peak concurrency ~15% of seats",
+    "url": null,
+    "date": "2026-12"
+   },
+   "workdays_per_month": {
+    "value": 22,
+    "status": "estimate",
+    "source": "box-sizer assumption",
+    "url": null,
+    "date": "2026-12"
+   },
+   "hours_per_month": {
+    "value": 730,
+    "status": "derived",
+    "source": "track3b section 3.1 uses 730 h/month",
+    "url": null,
+    "date": "2026-12"
+   },
+   "amortisation_months": {
+    "value": 36,
+    "status": "estimate",
+    "source": "track3b (3-year lifetime",
+    "36-month lease)": null,
+    "url": null,
+    "date": "2026-12"
+   },
+   "power_inr_per_kwh": {
+    "value": 10,
+    "status": "estimate",
+    "source": "track3b section 1.1",
+    "url": null,
+    "date": "2026-12"
+   },
+   "avg_power_fraction": {
+    "value": 0.45,
+    "status": "estimate",
+    "source": "track3b section 1.1: average draw 45% of rated",
+    "url": null,
+    "date": "2026-12"
+   }
+  },
+  "defaults": {
+   "max_ttft_s": {
+    "value": 30,
+    "status": "estimate",
+    "source": "track3 section 2.1 lower bound of the 30-60 s TTFT limit",
+    "url": null,
+    "date": "2026-12"
+   },
+   "min_decode_tps": {
+    "value": 10,
+    "status": "estimate",
+    "source": "box-sizer assumption (reading speed floor)",
+    "url": null,
+    "date": "2026-12"
+   }
+  },
+  "cloud_apis": [
+   {
+    "id": "sarvam-105b",
+    "name": "Sarvam 105B API (India-hosted)",
+    "inr_per_m_input": {
+     "value": 10,
+     "status": "sourced",
+     "source": "track3 section 1.2",
+     "url": "https://docs.sarvam.ai/api/getting-started/models/openweight",
+     "date": "2026-12"
+    },
+    "inr_per_m_output": {
+     "value": 25,
+     "status": "sourced",
+     "source": "track3 section 1.2",
+     "url": "https://docs.sarvam.ai/api/getting-started/models/openweight",
+     "date": "2026-12"
+    }
+   }
+  ],
+  "seat_anchors": [
+   {
+    "name": "Microsoft 365 Copilot (India)",
+    "inr_per_seat_month": 1745,
+    "status": "sourced",
+    "url": "https://www.thetechbag.com/blog/copilot-metered-billing-default-resellers-india",
+    "date": "2026-12"
+   },
+   {
+    "name": "Hebbia entry",
+    "inr_per_seat_month": 22000,
+    "usd_per_seat_month": 250,
+    "status": "sourced, 3rd-party",
+    "url": "https://www.cubbie.com/compare/hebbia-vs-rogo",
+    "date": "2026-12"
+   }
+  ]
+ },
+ "benchmarks": {
+  "benchmarks": [
+   {
+    "chip": "gb10",
+    "model": "qwen-35b-a3b",
+    "decode_curve": [
+     {
+      "concurrency": 1,
+      "tok_s": 76.4,
+      "status": "sourced",
+      "source": "pi3g vLLM v0.29.0, Qwen3.6-35B-A3B-NVFP4, 1024 in / 512 out",
+      "url": "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/",
+      "date": "2026-11"
+     },
+     {
+      "concurrency": 16,
+      "tok_s": 22.8,
+      "status": "sourced",
+      "source": "pi3g, same run",
+      "url": "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/",
+      "date": "2026-11"
+     },
+     {
+      "concurrency": 32,
+      "tok_s": 15.0,
+      "status": "sourced",
+      "source": "pi3g, same run",
+      "url": "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/",
+      "date": "2026-11"
+     }
+    ],
+    "prefill_tps": {
+     "value": 5389,
+     "status": "derived",
+     "source": "pi3g TTFT 0.19 s at 1024 input tokens, concurrency 1",
+     "url": "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/",
+     "date": "2026-11",
+     "formula": "1024 / 0.19"
+    },
+    "heavy_concurrency_range": {
+     "value": [
+      3,
+      6
+     ],
+     "status": "estimate",
+     "source": "track3 section 2.1 reconciliation",
+     "url": "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/",
+     "date": "2026-12"
+    }
+   },
+   {
+    "chip": "gb10",
+    "model": "qwen-27b-dense",
+    "decode_curve": [
+     {
+      "concurrency": 32,
+      "tok_s": 5.75,
+      "status": "derived",
+      "source": "track3 section 2.1: Qwen3.8-27B-NVFP4 5.5-6.0 tok/s at 32 concurrent",
+      "url": "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/",
+      "date": "2026-11",
+      "formula": "midpoint of 5.5 and 6.0"
+     }
+    ]
+   },
+   {
+    "chip": "gb10",
+    "model": "gpt-oss-120b",
+    "decode_curve": [
+     {
+      "concurrency": 16,
+      "tok_s": 5.1,
+      "status": "sourced",
+      "source": "track3 section 2.2: 120B MoE 5.1 tok/s at c=16",
+      "url": "https://pi3g.com/dgx-spark-benchmarking-on-inference-performance-of-14-open-weight-models/",
+      "date": "2026-11"
+     }
+    ]
+   },
+   {
+    "chip": "strix-halo",
+    "model": "qwen-35b-a3b",
+    "decode_curve": [
+     {
+      "concurrency": 1,
+      "tok_s": 78,
+      "status": "sourced",
+      "source": "Tinker AI: Qwen-class 30-35B MoE single stream",
+      "url": "https://tinker-ai.com/guides/amd-strix-halo-128gb-unified-memory-local-llm/",
+      "date": "2026-12"
+     }
+    ],
+    "prefill_tps": {
+     "value": 642,
+     "status": "sourced",
+     "source": "Tinker AI: prefill 642-886 tok/s; conservative low end used",
+     "url": "https://tinker-ai.com/guides/amd-strix-halo-128gb-unified-memory-local-llm/",
+     "date": "2026-12"
+    }
+   },
+   {
+    "chip": "strix-halo",
+    "model": "gpt-oss-120b",
+    "decode_curve": [
+     {
+      "concurrency": 1,
+      "tok_s": 53,
+      "status": "sourced",
+      "source": "Strix Halo wiki (no URL in research file)",
+      "url": null,
+      "date": "2026-12"
+     }
+    ]
+   },
+   {
+    "chip": "m5-ultra",
+    "model": "qwen-35b-a3b",
+    "decode_curve": [
+     {
+      "concurrency": 1,
+      "tok_s": 162,
+      "status": "sourced",
+      "source": "Bohemian Silicon: Qwen3.5-35B-A3B single stream",
+      "url": "https://bohemiansilicon.com/blog/mac-studio-m5-ultra-local-llm-benchmark/",
+      "date": "2026-12"
+     }
+    ]
+   },
+   {
+    "chip": "m5-ultra",
+    "model": "gpt-oss-120b",
+    "decode_curve": [
+     {
+      "concurrency": 1,
+      "tok_s": 120,
+      "status": "sourced",
+      "source": "Bohemian Silicon",
+      "url": "https://bohemiansilicon.com/blog/mac-studio-m5-ultra-local-llm-benchmark/",
+      "date": "2026-12"
+     }
+    ]
+   },
+   {
+    "chip": "rtx-pro-6000",
+    "model": "qwen-35b-a3b",
+    "decode_curve": [
+     {
+      "concurrency": 32,
+      "tok_s": 101.3,
+      "status": "derived",
+      "source": "Spheron: 3,243 tok/s total at 32 short requests",
+      "url": "https://www.spheron.network/tools/llm-benchmarks/gpus/rtx-pro-6000/",
+      "date": "2026-12",
+      "formula": "3243 / 32"
+     }
+    ],
+    "long_context_concurrency": [
+     {
+      "context_tokens": 32000,
+      "no_queue": 4,
+      "with_queue": 8,
+      "status": "sourced",
+      "source": "LocalMaxxing",
+      "url": "https://www.localmaxxing.com/en/inference-benchmarks/cmvq99uqd0x59ng010krl0m2r",
+      "date": "2026-12"
+     },
+     {
+      "context_tokens": 64000,
+      "no_queue": 4,
+      "status": "sourced",
+      "source": "LocalMaxxing",
+      "url": "https://www.localmaxxing.com/en/inference-benchmarks/cmvq99uqd0x59ng010krl0m2r",
+      "date": "2026-12"
+     }
+    ]
+   },
+   {
+    "chip": "h100",
+    "model": "qwen-35b-a3b",
+    "decode_curve": [
+     {
+      "concurrency": 32,
+      "tok_s": 170,
+      "status": "sourced",
+      "source": "track3 section 2.2: SGLang FP8, 5,433 total tok/s at c=32 (H100 SXM)",
+      "url": "https://www.spheron.network/tools/llm-benchmarks/models/qwen3-6-35b-a3b/",
+      "date": "2026-12"
+     }
+    ]
+   },
+   {
+    "chip": "h200",
+    "model": "qwen-35b-a3b",
+    "decode_curve": [
+     {
+      "concurrency": 32,
+      "tok_s": 153,
+      "status": "sourced",
+      "source": "track3 section 2.2: SGLang BF16, 4,911 total tok/s at c=32, per GPU",
+      "url": "https://www.spheron.network/tools/llm-benchmarks/models/qwen3-6-35b-a3b/",
+      "date": "2026-12"
+     }
+    ],
+    "per_gpu": true
+   },
+   {
+    "chip": "gb300",
+    "model": "qwen-35b-a3b",
+    "decode_curve": [
+     {
+      "concurrency": 32,
+      "tok_s": 145.5,
+      "status": "sourced",
+      "source": "pi3g DGX Station GB300, 4,021 total tok/s at c=32",
+      "url": "https://pi3g.com/dgx-station-gb300-benchmarking-15-small-and-mid-size-models-up-to-256-concurrent-requests/",
+      "date": "2026-12"
+     },
+     {
+      "concurrency": 128,
+      "tok_s": 61.2,
+      "status": "derived",
+      "source": "pi3g: 7,828 peak tok/s at c=128",
+      "url": "https://pi3g.com/dgx-station-gb300-benchmarking-15-small-and-mid-size-models-up-to-256-concurrent-requests/",
+      "date": "2026-12",
+      "formula": "7828 / 128"
+     }
+    ]
+   },
+   {
+    "chip": "l40s",
+    "model": "qwen-35b-a3b",
+    "decode_curve": [
+     {
+      "concurrency": 32,
+      "tok_s": 49,
+      "status": "sourced",
+      "source": "track3 section 2.2: RTX 6000 Ada proxy for 48 GB Ada/Ampere class, ~49 tok/s/req at c=32",
+      "url": "https://www.spheron.network/tools/llm-benchmarks/models/qwen3-6-35b-a3b/",
+      "date": "2026-12",
+      "proxy": true
+     }
+    ]
+   }
+  ]
+ }
+}
