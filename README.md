@@ -194,6 +194,8 @@ It talks to any OpenAI-compatible server (vLLM, llama.cpp, MLX) using only the P
 
 Open a pull request adding your measurement to `data/benchmarks.yaml` with the hardware, model, quant, engine, prompt length, concurrency, source URL (or your raw output) and date. Then run `./tools_sync_data.sh` and `pytest`. Please don't add numbers without a source.
 
+No pull request needed: use the [measured-results issue form](https://github.com/itsearakula/box-sizer/issues/new?template=submit-results.yml) ([`.github/ISSUE_TEMPLATE/submit-results.yml`](.github/ISSUE_TEMPLATE/submit-results.yml)). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Limitations
 
 - Most boxes have no published long-context multi-user benchmark. Their prefill speeds, and Tenstorrent's speeds, are bandwidth-scaled estimates.

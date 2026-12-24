@@ -1,0 +1,109 @@
+name: Submit measured results
+description: Contribute throughput and latency numbers measured on a real box so box-sizer's estimates can be checked.
+title: "[results]: <hardware> / <model> / <quant>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing a measurement. Please fill in every field you can and attach the output of `bench/measure.py`.
+        Only submit numbers you measured yourself or that come from a public source you link below. Don't paste confidential data.
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      description: Machine and memory, e.g. "NVIDIA DGX Spark 128 GB", "Mac Studio M3 Ultra 256 GB", "1x RTX 4090 24 GB (rented)".
+      placeholder: "NVIDIA DGX Spark 128 GB"
+    validations:
+      required: true
+  - type: input
+    id: model_quant
+    attributes:
+      label: Model and quant
+      description: Model name and quantisation, e.g. "Qwen/Qwen3.6-35B-A3B, NVFP4" or "Llama 3.3 70B, Q4_K_M".
+      placeholder: "Qwen/Qwen3.6-35B-A3B, NVFP4"
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Engine and version
+      description: Serving engine and version, e.g. "vLLM 0.11.0", "llama.cpp b6900", "MLX-LM 0.28", "Ollama 0.12".
+      placeholder: "vLLM 0.11.0"
+    validations:
+      required: true
+  - type: input
+    id: context_length
+    attributes:
+      label: Context length
+      description: Input (prompt) tokens per request, and the server's max context if set. e.g. "32000 input tokens, max-model-len 65536".
+      placeholder: "32000 input tokens"
+    validations:
+      required: true
+  - type: input
+    id: concurrency
+    attributes:
+      label: Concurrency
+      description: Number of simultaneous requests during the measurement. List several levels if you measured more than one.
+      placeholder: "1, 4, 8"
+    validations:
+      required: true
+  - type: textarea
+    id: prefill_tps
+    attributes:
+      label: Prefill tok/s
+      description: Prompt processing speed, per concurrency level.
+      placeholder: "c=1: 3200; c=4: 5100; c=8: 5600"
+    validations:
+      required: true
+  - type: textarea
+    id: decode_tps
+    attributes:
+      label: Decode tok/s
+      description: Generation speed. Say whether it is per request or aggregate across concurrent requests.
+      placeholder: "per request, c=1: 45; c=4: 22; c=8: 13"
+    validations:
+      required: true
+  - type: textarea
+    id: ttft
+    attributes:
+      label: TTFT
+      description: Time to first token, per concurrency level, with units.
+      placeholder: "c=1: 10.1 s; c=4: 25.3 s; c=8: 46.0 s"
+    validations:
+      required: true
+  - type: textarea
+    id: measure_output
+    attributes:
+      label: Measurement command and output (bench/measure.py)
+      description: The exact command you ran and the JSON it printed. If you used another tool, name it and paste its output.
+      render: shell
+      placeholder: |
+        python bench/measure.py --base-url http://localhost:8000/v1 --model Qwen/Qwen3.6-35B-A3B \
+            --input-tokens 32000 --output-tokens 512 --concurrency 1 4 8 --hardware "DGX Spark"
+
+        { ... JSON output ... }
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: Date of the measurement (YYYY-MM-DD).
+      placeholder: "2026-12-25"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      description: Link to the raw output, a gist, a blog post or a published benchmark. Write "own measurement" if there is no public link.
+      placeholder: "https://... or own measurement"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything that affects the numbers, e.g. prefix caching, speculative decoding, power mode, driver version, output tokens.
+    validations:
+      required: false
